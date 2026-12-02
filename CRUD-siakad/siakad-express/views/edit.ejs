@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Mahasiswa</title>
+</head>
+<body>
+    <h2>Edit Data Mahasiswa (<%= mhs.nim %>)</h2>
+    <form method="POST" action="/edit/<%= mhs.nim %>">
+        <label>Nama:</label><br>
+        <input type="text" name="nama" value="<%= mhs.nama %>" required><br><br>
+
+        <label>Program Studi:</label><br>
+        <select name="id_prodi" required>
+            <% prodi.forEach(p => { %>
+                <option value="<%= p.id_prodi %>" <%= p.id_prodi == mhs.id_prodi ? 'selected' : '' %>>
+                    <%= p.nama_prodi %>
+                </option>
+            <% }) %>
+        </select><br><br>
+
+        <label>Angkatan:</label><br>
+        <input type="number" name="angkatan" value="<%= mhs.angkatan %>" required><br><br>
+
+        <button type="submit">Update</button>
+        <a href="/">Batal</a>
+    </form>
+</body>
+</html>

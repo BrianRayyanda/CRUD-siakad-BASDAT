@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD SIAKAD - Python Flask</title>
+</head>
+<body>
+    <h2>Data Mahasiswa (Python Flask)</h2>
+    <a href="{{ url_for('tambah') }}">+ Tambah Mahasiswa</a>
+    <br><br>
+    <table border="1" cellpadding="8" cellspacing="0">
+        <tr>
+            <th>NIM</th>
+            <th>Nama</th>
+            <th>Prodi</th>
+            <th>Angkatan</th>
+            <th>Aksi</th>
+        </tr>
+        {% for row in mahasiswa %}
+        <tr>
+            <td>{{ row.nim }}</td>
+            <td>{{ row.nama }}</td>
+            <td>{{ row.nama_prodi }}</td>
+            <td>{{ row.angkatan }}</td>
+            <td>
+                <a href="{{ url_for('edit', nim=row.nim) }}">Edit</a> | 
+                <a href="{{ url_for('hapus', nim=row.nim) }}" onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
